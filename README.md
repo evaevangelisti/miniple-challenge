@@ -16,4 +16,4 @@ bash run-track-a-adamw-lr.sh
 
 The run uses the [course model](https://github.com/spindro/miniple-challenge/blob/9d61d150b88e394cb5d67ce49965136ca7e7f387/model.py) with AdamW's peak learning rate raised from `0.00060` to `0.00072`. At 2,999,910,400 training tokens, validation CE decreased from 3.008244 to 3.004925 (ΔCE −0.003319).
 
-[Validation results](results/validation-curve.md) · [Checkpoint evaluation](docs/reproduction.md#evaluate-the-submitted-checkpoint) · [MIT license](LICENSE)
+[Validation results](results/validation-curve.md) · [Checkpoint evaluation](docs/reproduction.md#evaluate-the-submitted-checkpoint)
