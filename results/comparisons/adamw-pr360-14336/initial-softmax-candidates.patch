@@ -1,0 +1,10 @@
+--- a/sampled_softmax.py
++++ b/sampled_softmax.py
+@@ -63,6 +63,6 @@
+     progress = min(1.0, step / total_steps)
+     if progress < PR360_FRACTIONS[0]:
+-        p = PR360_CANDIDATE_COUNTS[0]
++        p = PR360_CANDIDATE_COUNTS[1]
+     elif progress < PR360_FRACTIONS[1]:
+         p = PR360_CANDIDATE_COUNTS[1]
+     elif progress < PR360_FRACTIONS[2]:

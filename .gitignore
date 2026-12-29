@@ -1,0 +1,7 @@
+/course/
+/.venv/
+/.venv-prepare/
+__pycache__/
+.DS_Store
+*.pt
+*.safetensors
