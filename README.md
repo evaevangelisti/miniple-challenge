@@ -4,7 +4,7 @@ Evaluate a higher AdamW peak learning rate on MiniPLE Challenge Track A.
 
 ## Installation
 
-Requires Linux x86-64, Python 3.12, an RTX 3090, and a driver compatible with CUDA 12.8. Run these commands from the submission checkout to install the pinned [course model](https://github.com/spindro/miniple-challenge/blob/9d61d150b88e394cb5d67ce49965136ca7e7f387/model.py) and the [recorded environment](results/environment.txt).
+Requires Linux x86-64, Python 3.12, an RTX 3090, and a driver compatible with CUDA 12.8. Run these commands from the submission checkout.
 
 ```sh
 git clone --branch v1.1.0 --single-branch https://github.com/spindro/miniple-challenge.git course
@@ -68,5 +68,3 @@ CUDA_VISIBLE_DEVICES=0 .venv/bin/python scripts/evaluate_loss.py \
 ## Results
 
 At 2,999,910,400 training tokens, validation CE decreased from 3.008244 to 3.004925 (ΔCE −0.003319).
-
-[Validation curve](results/validation-curve.md) · [Frozen CE](results/validation.json) · [Zero-shot benchmarks](results/evaluation.json)
