@@ -9,25 +9,26 @@ export CUDA_VISIBLE_DEVICES=0
 
 corpus=data/ultrafineweb_3b
 run_directory=runs/trackA-3090-adamw-lr
-resume_arguments=()
 if [[ ${1:-} == --resume && $# == 1 ]]; then
-    resume_arguments=(--resume "$run_directory/latest.pt")
+    set -- --resume "$run_directory/latest.pt"
 elif (( $# != 0 )); then
     echo "Usage: bash run-track-a-adamw-lr.sh [--resume]" >&2
     exit 2
 fi
 
-if (( ${#resume_arguments[@]} == 0 )); then
+if (( $# == 0 )); then
+    if ! data_check=$(cd "$corpus" && sha256sum -c ../../baselines/3b/data.sha256); then
+        printf '%s\n' "$data_check" >&2
+        exit 1
+    fi
+
     mkdir -p runs
     mkdir "$run_directory"
     cp run-track-a-adamw-lr.sh "$run_directory/launch.sh"
     cp "$corpus/metadata.json" "$run_directory/data-metadata.json"
     python -m pip freeze > "$run_directory/environment.txt"
     nvidia-smi > "$run_directory/gpu.txt"
-    (
-        cd "$corpus"
-        sha256sum -c ../../baselines/3b/data.sha256
-    ) | tee "$run_directory/data-check.txt"
+    printf '%s\n' "$data_check" | tee "$run_directory/data-check.txt"
 fi
 
 ( time python -u train.py \
@@ -39,7 +40,7 @@ fi
     --sampled-softmax pr360 --full-softmax-at-decay --dtype bf16 --attn flash --loss-backend liger \
     --compile --compile-mode max-autotune-no-cudagraphs \
     --eval-interval 250 --eval-sequences 128 --save-interval 250 \
-    --seed 1337 "${resume_arguments[@]}" ) 2>&1 | tee -a "$run_directory/train.log"
+    --seed 1337 "$@" ) 2>&1 | tee -a "$run_directory/train.log"
 
 python -u scripts/evaluate_loss.py \
     --checkpoint "$run_directory/final_l3_mix.pt" \
